@@ -1,5 +1,9 @@
 # OpenMediaVault-Installation
 Installscript for OMV on RaspberryPi
+
+> **Outdated:** this script installs OMV 4 (arrakis) for Raspbian 9. For current Raspberry Pi OS use the official
+> script: https://github.com/OpenMediaVault-Plugin-Developers/installScript
+
 (with Raspian 9 lite) install:
 
 

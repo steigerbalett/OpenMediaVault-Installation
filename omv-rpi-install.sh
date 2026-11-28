@@ -108,9 +108,9 @@ cd /tmp
 #sudo dpkg -i openmediavault-keyring_1.0_all.deb
 #cd ..
 # Alternatives
-sudo wget -O - http://packages.openmediavault.org/public/archive.key | sudo apt-key add -
-#sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 7E7A6C592EF35D13 24863F0C716B980B
-echo "deb http://packages.openmediavault.org/public arrakis main" > /etc/apt/sources.list.d/openmediavault.list
+# signing key over https and only for this repository (signed-by), apt-key is deprecated
+wget -q -O - https://packages.openmediavault.org/public/archive.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/openmediavault-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/openmediavault-archive-keyring.gpg] https://packages.openmediavault.org/public arrakis main" | sudo tee /etc/apt/sources.list.d/openmediavault.list
 # Alternatives
 #echo "deb http://downloads.sourceforge.net/project/openmediavault/packages arrakis main"  > /etc/apt/sources.list.d/openmediavault.list
 
@@ -136,7 +136,8 @@ read extrasdecision
 
 if [[ $extrasdecision =~ (Y|y) ]]
   then
-sudo wget -O - http://omv-extras.org/install | bash
+# official omv-extras install script over https (before: http, i.e. as root from an unchecked source)
+wget -q -O - https://github.com/OpenMediaVault-Plugin-Developers/packages/raw/master/install | sudo bash
     echo 'done'
 elif [[ $extrasdecision =~ (n) ]]
   then
